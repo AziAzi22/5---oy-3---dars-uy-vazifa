@@ -242,6 +242,8 @@ console.log(buyBook("Alice", "A Study in Scarlet", 10));
 
 /// USTOZ SHUNI HAM ISHLATIB QO"YING KITOBLARNI KIRITIGAN PAYTI JANRLARINI ARRAYGA SOLMAPMAN
 
+
+// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 db.books.updateMany({ genres: { $type: "string" } }, [
   {
     $set: {
@@ -255,8 +257,11 @@ db.books.updateMany({ genres: { $type: "string" } }, [
     },
   },
 ]);
+// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
 
 /// search function
+
 async function findBookWithGenre(genre) {
   const books = await db.books.find({ genres: genre }).toArray();
   return books;
