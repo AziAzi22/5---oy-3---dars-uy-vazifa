@@ -242,7 +242,6 @@ console.log(buyBook("Alice", "A Study in Scarlet", 10));
 
 /// USTOZ SHUNI HAM ISHLATIB QO"YING KITOBLARNI KIRITIGAN PAYTI JANRLARINI ARRAYGA SOLMAPMAN
 
-
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 db.books.updateMany({ genres: { $type: "string" } }, [
   {
@@ -258,7 +257,6 @@ db.books.updateMany({ genres: { $type: "string" } }, [
   },
 ]);
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
 
 /// search function
 
@@ -384,3 +382,30 @@ async function findMostActiveBuyer() {
   );
 }
 findMostActiveBuyer();
+
+/// add new book
+
+async function addNewBook(authors, title, year, genres, quantity) {
+  if (!authors || !title || !year || !genres || !quantity) {
+    return console.log("not enough information");
+  }
+  const books = db.books.find().toArray();
+  const newBook = {
+    authors: authors,
+    title: title,
+    year: year,
+    genres: genres,
+    quantity: quantity,
+  };
+  if (books.find((book) => book.title === title)) {
+    return console.log("this book is already in the library");
+  } else {
+    db.books.insertOne(newBook);
+    return console.log("book added");
+  }
+}
+addNewBook("John Ronald Reuel Tolkien", "The Hobbit", 1937, ["fantasy", "adventure", "epic"], 20);
+addNewBook("John Ronald Reuel Tolkien", "The Lord of the Rings", 1954, ["fantasy", "adventure", "epic", "high fantasy"], 35);
+
+
+buyBook("Zorro", "The Hobbit", 7);
